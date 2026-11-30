@@ -1713,11 +1713,11 @@ Status description:: error: syntax error or access rule violation - auth rule al
 
 === xref:errors/gql-errors/42NAF.adoc[42NAF]
 
-Status description:: error: syntax error or access rule violation - not supported local procedure definition. The USE clause is not supported in local procedure definitions.
+Status description:: error: syntax error or access rule violation - not supported local procedure definition. The `USE` clause is not supported in local procedure definitions.
 
 === xref:errors/gql-errors/42NAG.adoc[42NAG]
 
-Status description:: error: syntax error or access rule violation - not supported local function definition. The USE clause is not supported in local function definitions.
+Status description:: error: syntax error or access rule violation - not supported local function definition. The `USE` clause is not supported in local function definitions.
 
 === xref:errors/gql-errors/42NAH.adoc[42NAH]
 

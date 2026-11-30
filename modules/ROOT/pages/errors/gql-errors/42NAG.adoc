@@ -1,7 +1,7 @@
 = 42NAG
 
 == Status description
-error: syntax error or access rule violation - not supported local function definition. The USE clause is not supported in local function definitions.
+error: syntax error or access rule violation - not supported local function definition. The `USE` clause is not supported in local function definitions.
 
 == Explanation
 
