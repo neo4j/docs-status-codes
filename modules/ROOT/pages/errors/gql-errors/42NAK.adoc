@@ -1,7 +1,7 @@
 = 42NAK
 
 == Status description
-error: syntax error or access rule violation - not supported local function return type. `{ <<valueType>> }` is not supported as local function return type. Adjust the return type of local function `{ <<fun>> }`.
+error: syntax error or access rule violation - not supported local function return type. `{ <<valueType>> }` is not supported as a local function return type. Adjust the return type of local function `{ <<fun>> }`.
 
 == Explanation
 

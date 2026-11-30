@@ -1,7 +1,7 @@
 = 42NAL
 
 == Status description
-error: syntax error or access rule violation - not supported local callable parameter type. `{ <<valueType>> }` is not supported as local callable parameter type. Adjust the type of parameter `{ <<variable>> }` of local callable `{ <<procFun>> }`.
+error: syntax error or access rule violation - not supported local callable parameter type. `{ <<valueType>> }` is not supported as a local callable parameter type. Adjust the type of parameter `{ <<variable>> }` of local callable `{ <<procFun>> }`.
 
 == Explanation
   

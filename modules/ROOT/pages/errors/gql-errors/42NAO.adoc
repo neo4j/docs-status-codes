@@ -1,7 +1,7 @@
 = 42NAO
 
 == Status description
-error: syntax error or access rule violation - invalid use of CALL IN TRANSACTIONS and local callables. 'CALL { ... } IN TRANSACTIONS' is not supported in combination with 'DEFINE'.
+error: syntax error or access rule violation - invalid use of CALL IN TRANSACTIONS and local callables. CALL { ... } IN TRANSACTIONS is not supported in combination with DEFINE.
 
 == Explanation
 

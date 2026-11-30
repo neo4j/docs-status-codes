@@ -1,7 +1,7 @@
 = 42NAF
 
 == Status description
-error: syntax error or access rule violation - not supported local procedure definition. USE clause is not supported in local procedure definitions.
+error: syntax error or access rule violation - not supported local procedure definition. The USE clause is not supported in local procedure definitions.
 
 == Explanation
 

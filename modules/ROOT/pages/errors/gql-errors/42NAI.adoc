@@ -1,7 +1,7 @@
 = 42NAI
 
 == Status description
-error: syntax error or access rule violation - missing return column. Return column `{ <<variable>> }` is missing to match output signature of local procedure `{ <<proc>> }`.
+error: syntax error or access rule violation - missing return column. Return column `{ <<variable>> }` is required to match the output signature of local procedure `{ <<proc>> }`.
 
 == Explanation
 

@@ -1,7 +1,7 @@
 = 42NAH
 
 == Status description
-error: syntax error or access rule violation - return column error. Return column `{ <<variable>> }` does not match output signature of local procedure `{ <<proc>> }`.
+error: syntax error or access rule violation - return column error. Return column `{ <<variable>> }` does not match the output signature of local procedure `{ <<proc>> }`.
 
 == Explanation
 

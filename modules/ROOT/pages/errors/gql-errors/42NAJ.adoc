@@ -1,7 +1,7 @@
 = 42NAJ
 
 == Status description
-error: syntax error or access rule violation - not supported local procedure output type. `{ <<valueType>> }` is not supported as local procedure output type. Adjust the type of output field `{ <<variable>> }` of local procedure `{ <<proc>> }`.
+error: syntax error or access rule violation - not supported local procedure output type. `{ <<valueType>> }` is not supported as a local procedure output type. Adjust the type of output field `{ <<variable>> }` of local procedure `{ <<proc>> }`.
 
 == Explanation
 
