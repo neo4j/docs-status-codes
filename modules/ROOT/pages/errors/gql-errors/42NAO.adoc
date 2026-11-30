@@ -1,7 +1,7 @@
 = 42NAO
 
 == Status description
-error: syntax error or access rule violation - invalid use of CALL IN TRANSACTIONS and local callables. CALL { ... } IN TRANSACTIONS is not supported in combination with DEFINE.
+error: syntax error or access rule violation - invalid use of `CALL IN TRANSACTIONS` and local callables. `CALL { ... } IN TRANSACTIONS` is not supported in combination with `DEFINE`.
 
 == Explanation
 
@@ -32,7 +32,7 @@ The query returns a chain of errors where GQLSTATUS 42NAO is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAO: syntax error or access rule violation - invalid use of CALL IN TRANSACTIONS and local callables. 'CALL { ... } IN TRANSACTIONS' is not supported in combination with 'DEFINE'.
+42NAO: syntax error or access rule violation - invalid use of CALL IN TRANSACTIONS and local callables. CALL { ... } IN TRANSACTIONS is not supported in combination with DEFINE.
   42001: syntax error or access rule violation - invalid syntax
 ----
 
@@ -57,13 +57,13 @@ The query returns a chain of errors where GQLSTATUS 42NAO is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAO: syntax error or access rule violation - invalid use of CALL IN TRANSACTIONS and local callables. 'CALL { ... } IN TRANSACTIONS' is not supported in combination with 'DEFINE'.
+42NAO: syntax error or access rule violation - invalid use of CALL IN TRANSACTIONS and local callables. CALL { ... } IN TRANSACTIONS is not supported in combination with DEFINE.
   42001: syntax error or access rule violation - invalid syntax
 ----
 
 In this case, remove either the local callable definition or `IN TRANSACTIONS`.
 
-=== CALL IN TRANSACTIONS in a local procedure body
+=== `CALL IN TRANSACTIONS` in a local procedure body
 
 Try using `CALL IN TRANSACTIONS` in a local procedure body:
 
@@ -84,7 +84,7 @@ The query returns a chain of errors where GQLSTATUS 42NAO is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAO: syntax error or access rule violation - invalid use of CALL IN TRANSACTIONS and local callables. 'CALL { ... } IN TRANSACTIONS' is not supported in combination with 'DEFINE'.
+42NAO: syntax error or access rule violation - invalid use of CALL IN TRANSACTIONS and local callables. CALL { ... } IN TRANSACTIONS is not supported in combination with DEFINE.
   42001: syntax error or access rule violation - invalid syntax
 ----
 
@@ -112,7 +112,7 @@ The query returns a chain of errors where GQLSTATUS 42NAO is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAO: syntax error or access rule violation - invalid use of CALL IN TRANSACTIONS and local callables. 'CALL { ... } IN TRANSACTIONS' is not supported in combination with 'DEFINE'.
+42NAO: syntax error or access rule violation - invalid use of CALL IN TRANSACTIONS and local callables. CALL { ... } IN TRANSACTIONS is not supported in combination with DEFINE.
   42001: syntax error or access rule violation - invalid syntax
 ----
 

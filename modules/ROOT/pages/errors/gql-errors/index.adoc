@@ -1749,7 +1749,7 @@ Status description:: error: syntax error or access rule violation - non-scalar q
 
 === xref:errors/gql-errors/42NAO.adoc[42NAO]
 
-Status description:: error: syntax error or access rule violation - invalid use of CALL IN TRANSACTIONS and local callables. CALL { ... } IN TRANSACTIONS is not supported in combination with DEFINE.
+Status description:: error: syntax error or access rule violation - invalid use of `CALL IN TRANSACTIONS` and local callables. `CALL { ... } IN TRANSACTIONS` is not supported in combination with `DEFINE`.
 
 === xref:errors/gql-errors/42NAP.adoc[42NAP]
 
