@@ -758,6 +758,10 @@ Status description:: error: data exception - wrong property for vector search wi
 
 Status description:: error: data exception - malformed path elements not connected. The relationship at element position `{ <<pos>> }` does not connect the nodes at element positions `{ $pos1 }` and `{ $pos2 }`.
 
+=== xref:errors/gql-errors/22ND8.adoc[22ND8]
+
+Status description:: error: data exception - malformed path not joined. The last node of the left path and the first node of the right path are not the same node.
+
 
 [[invalid-transaction-state]]
 == Invalid transaction state
