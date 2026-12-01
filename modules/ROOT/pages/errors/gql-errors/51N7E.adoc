@@ -1,0 +1,25 @@
+= 51N7D
+
+== Status description
+error: system configuration or operation exception - no secret providers configured. No secret providers are configured. Configure at least one with the setting `{ <<cfgSetting>> }`.
+
+== Explanation
+This error occurs when secret management is enabled but no secret providers are configured. Neo4j cannot resolve any external secret until at least one provider is enabled.
+
+Related status codes xref:errors/gql-errors/51N7C.adoc[51N7C], xref:errors/gql-errors/51N30.adoc[51N30].
+
+== Example scenarios
+
+* internal.dbms.secrets_manager_enabled=true, but internal.dbms.secretmanager.type is empty.
+* A secret operation is attempted before any provider has been configured.
+
+== Possible solutions
+Configure at least one provider in internal.dbms.secretmanager.type, for example AWS, GCP, or AZURE, and provide the provider-specific settings. Restart Neo4j after changing the configuration.
+
+ifndef::backend-pdf[]
+[discrete.glossary]
+== Glossary
+
+include::partial$glossary.adoc[]
+endif::[]
+

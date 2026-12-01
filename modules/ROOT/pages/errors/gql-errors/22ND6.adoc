@@ -1,0 +1,28 @@
+= 22ND6
+
+== Status description
+error: data exception - external secret reference does not exist. The secret `{ <<secret>> }` references an external secret that does not exist.
+
+== Explanation
+This error occurs when a secret's definition references an external secret that the configured secret provider cannot find. The Neo4j secret exists, but one of its fields points to a missing external secret.
+
+22ND6 is an internal cause. A client normally sees the generic 22ND8 status instead, so that the error does not reveal whether a particular external secret name exists. The detailed cause is available in the security log.
+
+Related status code xref:errors/gql-errors/22ND8.adoc[22ND8].
+
+== Example scenarios
+
+* A secret references an external secret that was deleted or renamed in the secret provider.
+* The external reference name contains a spelling error.
+* The reference is resolved against a different provider than the one where the external secret is stored.
+
+== Possible solutions
+To resolve the issue, examine the logs to determine the underlying cause of the error.
+You may need to resolve it within the underlying provider.
+
+ifndef::backend-pdf[]
+[discrete.glossary]
+== Glossary
+
+include::partial$glossary.adoc[]
+endif::[]

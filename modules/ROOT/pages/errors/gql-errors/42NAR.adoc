@@ -1,0 +1,25 @@
+= 42NAR
+
+== Status description
+error: syntax error or access rule violation - secret already exists. A secret with the name `{ <<secret>> }` already exists.
+
+== Explanation
+This error occurs when CREATE SECRET tries to create a secret whose name is already in use. Secret names are case-sensitive.
+
+Related status code xref:errors/gql-errors/42NAQ.adoc[42NAQ].
+
+== Example scenarios
+
+* CREATE SECRET duplicate ... is run when duplicate already exists.
+* A retry of a previously successful CREATE SECRET uses the same name.
+
+== Possible solutions
+Use CREATE OR REPLACE SECRET if the existing secret should be replaced, or DROP SECRET first. Otherwise, choose a different secret name. IF NOT EXISTS is not supported for CREATE SECRET.
+
+
+ifndef::backend-pdf[]
+[discrete.glossary]
+== Glossary
+
+include::partial$glossary.adoc[]
+endif::[]
