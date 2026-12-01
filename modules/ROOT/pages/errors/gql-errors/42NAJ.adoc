@@ -31,7 +31,7 @@ The query returns a chain of errors where GQLSTATUS 42NAJ is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAJ: syntax error or access rule violation - not supported local procedure output type. `INTEGER NOT NULL` is not supported as local procedure output type. Adjust the type of output field `b` of local procedure `proc`.
+42NAJ: syntax error or access rule violation - not supported local procedure output type. `INTEGER NOT NULL` is not supported as a local procedure output type. Adjust the type of output field `b` of local procedure `proc`.
   42001: syntax error or access rule violation - invalid syntax
 ----
 
@@ -56,7 +56,7 @@ The query returns a chain of errors where GQLSTATUS 42NAJ is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAJ: syntax error or access rule violation - not supported local procedure output type. `LIST<INTEGER NOT NULL>` is not supported as local procedure output type. Adjust the type of output field `a` of local procedure `list`.
+42NAJ: syntax error or access rule violation - not supported local procedure output type. `LIST<INTEGER NOT NULL>` is not supported as a local procedure output type. Adjust the type of output field `a` of local procedure `list`.
   42001: syntax error or access rule violation - invalid syntax
 ----
 

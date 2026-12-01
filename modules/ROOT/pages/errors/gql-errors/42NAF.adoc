@@ -31,7 +31,7 @@ The query returns a chain of errors where GQLSTATUS 42NAF is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAF: syntax error or access rule violation - not supported local procedure definition. USE clause is not supported in local procedure definitions.
+42NAF: syntax error or access rule violation - not supported local procedure definition. The USE clause is not supported in local procedure definitions.
   42001: syntax error or access rule violation - invalid syntax
 ----
 
@@ -60,7 +60,7 @@ The query returns a chain of errors where GQLSTATUS 42NAF is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAF: syntax error or access rule violation - not supported local procedure definition. USE clause is not supported in local procedure definitions.
+42NAF: syntax error or access rule violation - not supported local procedure definition. The USE clause is not supported in local procedure definitions.
   42001: syntax error or access rule violation - invalid syntax
 ----
 

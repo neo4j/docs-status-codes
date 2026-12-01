@@ -29,7 +29,7 @@ The query returns a chain of errors where GQLSTATUS 42NAK is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAK: syntax error or access rule violation - not supported local function return type. `INTEGER NOT NULL` is not supported as local function return type. Adjust the return type of local function `func`.
+42NAK: syntax error or access rule violation - not supported local function return type. `INTEGER NOT NULL` is not supported as a local function return type. Adjust the return type of local function `func`.
   42001: syntax error or access rule violation - invalid syntax
 ----
 
@@ -53,7 +53,7 @@ The query returns a chain of errors where GQLSTATUS 42NAK is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAK: syntax error or access rule violation - not supported local function return type. `LIST<INTEGER NOT NULL>` is not supported as local function return type. Adjust the return type of local function `func`.
+42NAK: syntax error or access rule violation - not supported local function return type. `LIST<INTEGER NOT NULL>` is not supported as a local function return type. Adjust the return type of local function `func`.
   42001: syntax error or access rule violation - invalid syntax
 ----
 

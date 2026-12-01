@@ -31,7 +31,7 @@ The query returns a chain of errors where GQLSTATUS 42NAI is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAI: syntax error or access rule violation - missing return column. Return column `a` is missing to match output signature of local procedure `one`.
+42NAI: syntax error or access rule violation - missing return column. Return column `a` is required to match the output signature of local procedure `one`.
   42001: syntax error or access rule violation - invalid syntax
 ----
 
@@ -56,7 +56,7 @@ The query returns a chain of errors where GQLSTATUS 42NAI is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAI: syntax error or access rule violation - missing return column. Return column `n` is missing to match output signature of local procedure `createNode`.
+42NAI: syntax error or access rule violation - missing return column. Return column `n` is required to match the output signature of local procedure `createNode`.
   42001: syntax error or access rule violation - invalid syntax
 ----
 
@@ -81,7 +81,7 @@ The query returns a chain of errors where GQLSTATUS 42NAI is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAI: syntax error or access rule violation - missing return column. Return column `b` is missing to match output signature of local procedure `two`.
+42NAI: syntax error or access rule violation - missing return column. Return column `b` is required to match the output signature of local procedure `two`.
   42001: syntax error or access rule violation - invalid syntax
 ----
 

@@ -31,7 +31,7 @@ The query returns a chain of errors where GQLSTATUS 42NAG is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAG: syntax error or access rule violation - not supported local function definition. USE clause is not supported in local function definitions.
+42NAG: syntax error or access rule violation - not supported local function definition. The USE clause is not supported in local function definitions.
   42001: syntax error or access rule violation - invalid syntax
 ----
 
@@ -56,7 +56,7 @@ The query returns a chain of errors where GQLSTATUS 42NAG is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAG: syntax error or access rule violation - not supported local function definition. USE clause is not supported in local function definitions.
+42NAG: syntax error or access rule violation - not supported local function definition. The USE clause is not supported in local function definitions.
   42001: syntax error or access rule violation - invalid syntax
 ----
 

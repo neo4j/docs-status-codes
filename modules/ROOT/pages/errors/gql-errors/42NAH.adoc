@@ -30,7 +30,7 @@ The query returns a chain of errors where GQLSTATUS 42NAH is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAH: syntax error or access rule violation - return column error. Return column `a` does not match output signature of local procedure `one`.
+42NAH: syntax error or access rule violation - return column error. Return column `a` does not match the output signature of local procedure `one`.
   42001: syntax error or access rule violation - invalid syntax
 ----
 
@@ -55,7 +55,7 @@ The query returns a chain of errors where GQLSTATUS 42NAH is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAH: syntax error or access rule violation - return column error. Return column `b` does not match output signature of local procedure `one`.
+42NAH: syntax error or access rule violation - return column error. Return column `b` does not match the output signature of local procedure `one`.
   42001: syntax error or access rule violation - invalid syntax
 ----
 
