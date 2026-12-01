@@ -1,0 +1,75 @@
+= 22NDA
+
+== Status description
+error: data exception - malformed path elements not connected. The elements at positions `{ <<pos>> }` and `{ $pos1 }` are not connected.
+
+== Explanation
+A path value must be a connected sequence that alternates between nodes and relationships.
+This error occurs when two neighbouring elements of a path do not connect, either when a relationship in a `PATH [...]` construction does not connect the surrounding nodes, or when two paths concatenated with `||` do not share a boundary node.
+
+The message names the two elements that are not connected by their positions in the path.
+
+== Example scenarios
+
+=== A relationship that does not connect its nodes
+
+Given the following graph:
+[source,cypher]
+----
+CREATE (:Person {name: 'Alice'})-[:LIVES_IN]->(:City {name: 'Malmo'});
+CREATE (:Person {name: 'Bob'})-[:LIVES_IN]->(:City {name: 'Atlantis'});
+----
+
+Try running the following query, in which the second relationship does not connect the nodes around it:
+
+[source,cypher]
+----
+CYPHER 25
+MATCH (alice:Person {name: 'Alice'})-[r1:LIVES_IN]->(malmo:City {name: 'Malmo'})
+MATCH (bob:Person {name: 'Bob'})-[r2:LIVES_IN]->(atlantis:City {name: 'Atlantis'})
+RETURN PATH [alice, r1, malmo, r2, bob] AS badPath;
+----
+
+The query returns a chain of errors where GQLSTATUS 22NDA is the cause of GQLSTATUS xref:errors/gql-errors/22G0Z.adoc[22G0Z]:
+
+.GQLSTATUS error chain
+[source, error]
+----
+22NDA: data exception - malformed path elements not connected. The elements at positions 2 and 3 are not connected.
+  22G0Z: data exception - malformed path
+----
+
+=== Two concatenated paths without a shared boundary node
+
+Given the following graph:
+[source,cypher]
+----
+CREATE (:Person {name: 'Alice'})-[:LIVES_IN]->(:City {name: 'Malmo'});
+CREATE (:Person {name: 'Bob'})-[:LIVES_IN]->(:City {name: 'Atlantis'});
+----
+
+Try running the following query, in which the two paths do not share a boundary node:
+
+[source,cypher]
+----
+CYPHER 25
+MATCH p1 = (:Person {name: 'Alice'})-[:LIVES_IN]->(c1:City)
+MATCH p2 = (:Person {name: 'Bob'})-[:LIVES_IN]->(c2:City)
+RETURN p1 || p2 AS joinedPath;
+----
+
+The query returns a chain of errors where GQLSTATUS 22NDA is the cause of GQLSTATUS xref:errors/gql-errors/22G0Z.adoc[22G0Z]:
+
+.GQLSTATUS error chain
+[source, error]
+----
+22NDA: data exception - malformed path elements not connected. The elements at positions 2 and 3 are not connected.
+  22G0Z: data exception - malformed path
+----
+
+ifndef::backend-pdf[]
+[discrete.glossary]
+== Glossary
+
+include::partial$glossary.adoc[]
+endif::[]
