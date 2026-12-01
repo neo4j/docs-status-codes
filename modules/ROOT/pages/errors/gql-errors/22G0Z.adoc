@@ -6,7 +6,7 @@ error: data exception - malformed path
 == Explanation
 A path value must alternate between node and relationship values, starting and ending with a node.
 This error occurs when a path value does not form a valid path, for example when an element is `null`, when a relationship in a `PATH [...]` construction does not connect the surrounding nodes, when the list does not start and end with a node, or when concatenating two paths with `||` that do not share a boundary node.
-Neo4j reports the specific problem as a cause: xref:errors/gql-errors/22004.adoc[22004] for a `null` element, and xref:errors/gql-errors/22ND7.adoc[22ND7] for elements that do not form a connected sequence, such as a relationship that does not connect the surrounding nodes or two concatenated paths that do not share a boundary node.
+Neo4j reports the specific problem as a cause: xref:errors/gql-errors/22004.adoc[22004] for a `null` element, and xref:errors/gql-errors/22NDA.adoc[22NDA] for elements that do not form a connected sequence, such as a relationship that does not connect the surrounding nodes or two concatenated paths that do not share a boundary node.
 
 == Example scenarios
 

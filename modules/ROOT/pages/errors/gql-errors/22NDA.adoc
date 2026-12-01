@@ -1,4 +1,4 @@
-= 22ND7
+= 22NDA
 
 == Status description
 error: data exception - malformed path elements not connected. The elements at positions `{ <<pos>> }` and `{ $pos1 }` are not connected.
@@ -30,12 +30,12 @@ MATCH (bob:Person {name: 'Bob'})-[r2:LIVES_IN]->(atlantis:City {name: 'Atlantis'
 RETURN PATH [alice, r1, malmo, r2, bob] AS badPath;
 ----
 
-The query returns a chain of errors where GQLSTATUS 22ND7 is the cause of GQLSTATUS xref:errors/gql-errors/22G0Z.adoc[22G0Z]:
+The query returns a chain of errors where GQLSTATUS 22NDA is the cause of GQLSTATUS xref:errors/gql-errors/22G0Z.adoc[22G0Z]:
 
 .GQLSTATUS error chain
 [source, error]
 ----
-22ND7: data exception - malformed path elements not connected. The elements at positions 2 and 3 are not connected.
+22NDA: data exception - malformed path elements not connected. The elements at positions 2 and 3 are not connected.
   22G0Z: data exception - malformed path
 ----
 
@@ -58,12 +58,12 @@ MATCH p2 = (:Person {name: 'Bob'})-[:LIVES_IN]->(c2:City)
 RETURN p1 || p2 AS joinedPath;
 ----
 
-The query returns a chain of errors where GQLSTATUS 22ND7 is the cause of GQLSTATUS xref:errors/gql-errors/22G0Z.adoc[22G0Z]:
+The query returns a chain of errors where GQLSTATUS 22NDA is the cause of GQLSTATUS xref:errors/gql-errors/22G0Z.adoc[22G0Z]:
 
 .GQLSTATUS error chain
 [source, error]
 ----
-22ND7: data exception - malformed path elements not connected. The elements at positions 2 and 3 are not connected.
+22NDA: data exception - malformed path elements not connected. The elements at positions 2 and 3 are not connected.
   22G0Z: data exception - malformed path
 ----
 
