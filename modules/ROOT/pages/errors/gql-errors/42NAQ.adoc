@@ -1,0 +1,27 @@
+= 42NAQ
+
+== Status description
+error: syntax error or access rule violation - no such secret. A secret with the name `{ <<secret>> }` was not found. Verify that the spelling is correct.
+
+== Explanation
+This error occurs when a command refers to a Neo4j secret that does not exist. Secret names are case-sensitive.
+
+This is different from 22ND8: 42NAQ means the Neo4j secret definition itself was not found, while 22ND8 means the definition exists but one of its external references could not be resolved.
+
+Related status code xref:errors/gql-errors/42NAR.adoc[42NAR].
+
+== Example scenarios
+
+* DROP SECRET missing without IF EXISTS.
+* LOAD CSV ... WITH SECRET missing AS row.
+* An alias or virtual graph configuration refers to a secret that has been dropped.
+
+== Possible solutions
+Verify the spelling and case of the secret name with SHOW SECRETS. Create the secret if it should exist, or use DROP SECRET ... IF EXISTS where the absence of the secret is acceptable.
+
+ifndef::backend-pdf[]
+[discrete.glossary]
+== Glossary
+
+include::partial$glossary.adoc[]
+endif::[]
