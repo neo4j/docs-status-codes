@@ -1357,6 +1357,7 @@ For more information, see:
 - label:deprecated[Deprecated in 2025.11] The namespace of the invoked user-defined function is deprecated. (`%s`).
 - label:deprecated[Deprecated in 2025.11] The namespace of the invoked user-defined procedure is deprecated. (`%s`).
 - label:deprecated[Deprecated in 2025.11] The namespace of the invoked user-defined function is deprecated and the function is shadowing an internal function. (`%s`).
+- label:deprecated[Deprecated in 2026.12] The server tag `%s` is deprecated. Expected a string of 1 to 63 characters without whitespace, control or format characters, quotation marks or commas.
 
 |Category
 m|DEPRECATION
@@ -1827,6 +1828,61 @@ RETURN coll.flatten() AS result
 ----
 Description of the returned code::
 The namespace of the invoked user-defined function is deprecated and the function is shadowing an internal function. (coll.flatten)
+======
+=====
+
+.Deprecated server tag
+[.tabbed-example]
+=====
+[.include-with-GQLSTATUS-code]
+======
+Query::
++
+[source,cypher]
+----
+ALTER SERVER 'serverId' SET OPTIONS {tags: ['my server']}
+----
+
+Returned GQLSTATUS code::
+01N00
+
+Returned status description::
+warn: feature deprecated.
+The server tag 'my server' is deprecated. Expected a string of 1 to 63 characters without whitespace, control or format characters, quotation marks or commas.
+
+Suggestions for improvement::
+Use a server tag that follows the required format.
+For example, replace the whitespace with a hyphen:
++
+[source,cypher]
+----
+ALTER SERVER 'serverId' SET OPTIONS {tags: ['my-server']}
+----
+The same applies to `ENABLE SERVER`.
+When a server is enabled without an explicit `tags` option, the tags that the server was created with are used, and any of those tags that do not follow the required format also produce this notification.
+
+======
+[.include-with-neo4j-code]
+======
+Query::
++
+[source,cypher]
+----
+ALTER SERVER 'serverId' SET OPTIONS {tags: ['my server']}
+----
+Description of the returned code::
+The server tag 'my server' is deprecated. Expected a string of 1 to 63 characters without whitespace, control or format characters, quotation marks or commas.
+
+Suggestions for improvement::
+Use a server tag that follows the required format.
+For example, replace the whitespace with a hyphen:
++
+[source,cypher]
+----
+ALTER SERVER 'serverId' SET OPTIONS {tags: ['my-server']}
+----
+The same applies to `ENABLE SERVER`.
+When a server is enabled without an explicit `tags` option, the tags that the server was created with are used, and any of those tags that do not follow the required format also produce this notification.
 ======
 =====
 
