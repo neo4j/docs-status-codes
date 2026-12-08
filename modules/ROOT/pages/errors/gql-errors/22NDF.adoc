@@ -1,7 +1,7 @@
 = 22NDF
 
 == Status description
-error: data exception - no such license. A license with the ID `{ <<input>> }` was not found. Verify that the ID is correct.
+error: data exception - no such license. A license with the ID { <<input>> } does not exist. Verify that the ID is correct.
 
 == Explanation
 This error occurs when the license ID passed to `dbms.license.remove` does not match any license, for example, because the ID is misspelled or the license has already been removed.
@@ -20,7 +20,7 @@ The query returns a chain of errors where GQLSTATUS 22NDF is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-22NDF: data exception - no such license. A license with the ID 'no-such-license' was not found. Verify that the ID is correct.
+22NDF: data exception - no such license. A license with the ID 'no-such-license' does not exist. Verify that the ID is correct.
   52N02: procedure exception - procedure execution client error. Execution of the procedure dbms.license.remove failed due to a client error.
 ----
 
