@@ -1,0 +1,36 @@
+= 22NDC
+
+== Status description
+error: data exception - untrusted license token signature. The license token signature cannot be verified.
+
+== Explanation
+This error occurs when the signature of a license token passed to `dbms.license.add` cannot be verified by this version of Neo4j, for example, because the token was issued for a different Neo4j version or has been modified.
+
+== Example scenario
+
+Try adding a license token that was modified:
+
+[source,cypher]
+----
+CYPHER 25 CALL dbms.license.add($token);
+----
+
+The query returns a chain of errors where GQLSTATUS 22NDC is the cause of GQLSTATUS xref:errors/gql-errors/52N02.adoc[52N02]:
+
+.GQLSTATUS error chain
+[source, error]
+----
+22NDC: data exception - untrusted license token signature. The license token signature cannot be verified.
+  52N02: procedure exception - procedure execution client error. Execution of the procedure dbms.license.add failed due to a client error.
+----
+
+== Possible solutions
+
+Verify that the license token was issued for the Neo4j version you are running and that it has not been modified.
+
+ifndef::backend-pdf[]
+[discrete.glossary]
+== Glossary
+
+include::partial$glossary.adoc[]
+endif::[]
