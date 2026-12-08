@@ -758,6 +758,22 @@ Status description:: error: data exception - wrong property for vector search wi
 
 Status description:: error: data exception - malformed path elements not connected. The relationship at element position `{ <<pos>> }` does not connect the nodes at element positions `{ $pos1 }` and `{ $pos2 }`.
 
+=== xref:errors/gql-errors/22NDB.adoc[22NDB]
+
+Status description:: error: data exception - invalid license token. The license token is invalid.
+
+=== xref:errors/gql-errors/22NDC.adoc[22NDC]
+
+Status description:: error: data exception - untrusted license token signature. The license token signature cannot be verified.
+
+=== xref:errors/gql-errors/22NDD.adoc[22NDD]
+
+Status description:: error: data exception - license token for another product. The license token belongs to another product, not Enterprise Edition.
+
+=== xref:errors/gql-errors/22NDE.adoc[22NDE]
+
+Status description:: error: data exception - expired license token. The license token expired on `{ <<temporal>> }`.
+
 
 [[invalid-transaction-state]]
 == Invalid transaction state
