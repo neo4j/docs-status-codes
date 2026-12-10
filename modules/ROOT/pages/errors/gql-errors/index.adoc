@@ -774,6 +774,10 @@ Status description:: error: data exception - license token for another product. 
 
 Status description:: error: data exception - expired license token. The license token expired on `{ <<temporal>> }`.
 
+=== xref:errors/gql-errors/22NDF.adoc[22NDF]
+
+Status description:: error: data exception - no such license. A license with the ID { <<input>> } does not exist. Verify that the ID is correct.
+
 
 [[invalid-transaction-state]]
 == Invalid transaction state
