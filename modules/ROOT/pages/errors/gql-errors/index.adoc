@@ -167,6 +167,10 @@ Status description:: error: data exception - invalid duration function field val
 
 Status description:: error: data exception - invalid duration field. `{ <<field>> }` is not a valid duration field.
 
+=== xref:errors/gql-errors/22G0Z.adoc[22G0Z]
+
+Status description:: error: data exception - malformed path
+
 === xref:errors/gql-errors/22N00.adoc[22N00]
 
 Status description:: error: data exception - unsupported value. The provided value is unsupported and cannot be processed.
@@ -750,6 +754,26 @@ Status description:: error: data exception - operation not allowed for roles wit
 
 Status description:: error: data exception - wrong property for vector search with filters. The property `{ <<propKey>> }` is not an additional property for vector search with filters on the vector index `{ <<idx>> }` .
 
+=== xref:errors/gql-errors/22ND7.adoc[22ND7]
+
+Status description:: error: data exception - malformed path elements not connected. The relationship at element position `{ <<pos>> }` does not connect the nodes at element positions `{ $pos1 }` and `{ $pos2 }`.
+
+=== xref:errors/gql-errors/22NDB.adoc[22NDB]
+
+Status description:: error: data exception - invalid license token. The license token is invalid.
+
+=== xref:errors/gql-errors/22NDC.adoc[22NDC]
+
+Status description:: error: data exception - untrusted license token signature. The license token signature cannot be verified.
+
+=== xref:errors/gql-errors/22NDD.adoc[22NDD]
+
+Status description:: error: data exception - license token for another product. The license token belongs to another product, not Enterprise Edition.
+
+=== xref:errors/gql-errors/22NDE.adoc[22NDE]
+
+Status description:: error: data exception - expired license token. The license token expired on `{ <<temporal>> }`.
+
 
 [[invalid-transaction-state]]
 == Invalid transaction state
@@ -854,6 +878,10 @@ Status description:: error: invalid transaction termination - failed to append t
 === xref:errors/gql-errors/2DN07.adoc[2DN07]
 
 Status description:: error: invalid transaction termination - inner transactions still open. Unable to commit transaction because it still have non-closed inner transactions.
+
+=== xref:errors/gql-errors/2DN08.adoc[2DN08]
+
+Status description:: error: invalid transaction termination - entity limit exceeded. Failed to commit transaction. The transaction exceeds the Community Edition limit of `{ <<upper>> }` `{ <<entityType>> }s`. Delete some `{ <<entityType>> }s` and try again, or upgrade to Enterprise Edition.
 
 
 [[transaction-rollback]]
@@ -1209,7 +1237,7 @@ Status description:: error: syntax error or access rule violation - search claus
 
 === xref:errors/gql-errors/42I73.adoc[42I73]
 
-Status description:: error: syntax error or access rule violation - invalid predicate for vector search with filters. The vector search filter predicate `{ <<expr>> }` must consist of one or more property predicates joined by `AND`, and the combined property predicates for each property must specify either an exact value (e.g. `x.prop = 1`), a half-bounded range (e.g. `x.prop >= 1`), or a bounded range (e.g. `x.prop > 1 AND x.prop < 100`). Note that this is not an exhaustive list of valid predicates, see documentation for all rules.
+Status description:: error: syntax error or access rule violation - invalid predicate for search with filters. The search filter predicate `{ <<expr>> }` is not supported, see documentation for all supported predicates.
 
 === xref:errors/gql-errors/42I74.adoc[42I74]
 
