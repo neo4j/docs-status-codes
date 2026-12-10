@@ -1,0 +1,27 @@
+= 22ND9
+
+== Status description
+error: data exception -  secret field not usable. The secret `{ <<secret>> }` field `{ <<secretField>> }` could not be used: the value is not valid UTF-8.
+
+== Explanation
+This error occurs when an external secret was retrieved successfully, but its content cannot be used for the requested field. It reports a content-shape or encoding problem, such as a binary value where text is required, or text that is not valid UTF-8.
+
+Unlike 22ND8, this status is client-visible because it does not reveal whether an external secret exists. It reports that an already-resolved value is incompatible with the field.
+
+Related status code xref:errors/gql-errors/22ND8.adoc[22ND8].
+
+== Example scenarios
+
+* A non-sensitive field such as access_key_id references an external secret stored as binary data.
+* An external secret value is not valid UTF-8.
+* A secret definition was created with a value that cannot be interpreted as the field's expected text.
+
+== Possible solutions
+Store the external value as UTF-8 text, or reference a text-valued external secret from the field. If the value is intentionally binary, use a field that supports binary credential material instead. Recreate or update the secret with a compatible value.
+
+ifndef::backend-pdf[]
+[discrete.glossary]
+== Glossary
+
+include::partial$glossary.adoc[]
+endif::[]
