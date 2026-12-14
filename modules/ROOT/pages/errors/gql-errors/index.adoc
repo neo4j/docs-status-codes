@@ -754,6 +754,22 @@ Status description:: error: data exception - operation not allowed for roles wit
 
 Status description:: error: data exception - wrong property for vector search with filters. The property `{ <<propKey>> }` is not an additional property for vector search with filters on the vector index `{ <<idx>> }` .
 
+=== xref:errors/gql-errors/22ND6.adoc[22ND6]
+
+Status description:: error: data exception - external secret reference does not exist. The secret `{ <<secret>> }` references an external secret that does not exist.
+
+=== xref:errors/gql-errors/22ND7.adoc[22ND7]
+
+Status description:: error: data exception - secret type mismatch. The secret `{ <<secret>> }` is of type `{ <<secretType>> }`. Expected a secret of type `{ <<secretType>> }`.
+
+=== xref:errors/gql-errors/22ND8.adoc[22ND8]
+
+Status description:: error: data exception - secret resolution failed. The secret `{ <<secret>> }` could not be resolved.
+
+=== xref:errors/gql-errors/22ND9.adoc[22ND9]
+
+Status description:: error: data exception -  secret field not usable. The secret `{ <<secret>> }` field `{ <<secretField>> }` could not be used: the value is not valid UTF-8.
+
 === xref:errors/gql-errors/22NDA.adoc[22NDA]
 
 Status description:: error: data exception - malformed path elements not connected. The elements at positions `{ <<pos>> }` and `{ $pos1 }` are not connected.
@@ -1739,6 +1755,14 @@ Status description:: error: syntax error or access rule violation - unsupported 
 
 Status description:: error: syntax error or access rule violation - unsupported trim specification. Unknown trim specification: `{ <<input>> }`.
 
+=== xref:errors/gql-errors/42NAQ.adoc[42NAQ]
+
+Status description:: error: syntax error or access rule violation - no such secret. A secret with the name `{ <<secret>> }` was not found. Verify that the spelling is correct.
+
+=== xref:errors/gql-errors/42NAR.adoc[42NAR]
+
+Status description:: error: syntax error or access rule violation - secret already exists. A secret with the name `{ <<secret>> }` already exists.
+
 === xref:errors/gql-errors/42NAS.adoc[42NAS]
 
 Status description:: error: syntax error or access rule violation - unnamed annotation parameter. The annotation `{ <<annotation>> }` has more than one parameter, so all of its parameters must be named.
@@ -2179,6 +2203,10 @@ Status description:: error: system configuration or operation exception - secret
 === xref:errors/gql-errors/51N7D.adoc[51N7D]
 
 Status description:: error: system configuration or operation exception - secret provider error. Secret provider `{ <<secretProviderType>> }` returned an error.
+
+=== xref:errors/gql-errors/51N7E.adoc[51N7E]
+
+Status description:: error: system configuration or operation exception - no secret providers configured. No secret providers are configured. Configure at least one with the setting `{ <<cfgSetting>> }`.
 
 
 [[procedure-exceptions]]
