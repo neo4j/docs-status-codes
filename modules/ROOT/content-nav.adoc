@@ -433,6 +433,7 @@
 **** xref:errors/gql-errors/42NAP.adoc[]
 **** xref:errors/gql-errors/42NAS.adoc[]
 **** xref:errors/gql-errors/42NAT.adoc[]
+**** xref:errors/gql-errors/42NAV.adoc[]
 **** xref:errors/gql-errors/42NFC.adoc[]
 **** xref:errors/gql-errors/42NFD.adoc[]
 **** xref:errors/gql-errors/42NFE.adoc[]

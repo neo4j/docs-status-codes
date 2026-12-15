@@ -1,0 +1,49 @@
+= 42NAV
+
+== Status description
+error: syntax error or access rule violation - path value needs at least three elements. PATH [x] is read as a list subscript. Use PATH [n, r, m] to build a path.
+
+== Explanation
+
+A path value is built with the `PATH` constructor and at least three elements, for example `PATH [n, r, m]`.
+Because a path value needs at least three elements, a one-element expression such as `PATH [x]` is read as a list subscript instead.
+This happens when the case-insensitive name `path` is already used in the statement, which makes `PATH` a variable reference rather than the path constructor.
+
+== Example scenario
+
+Try using a one-element subscript on the name `path`:
+
+[source,cypher]
+----
+MATCH path = (a)-[r]->(b)
+RETURN PATH[a]
+----
+
+The query returns a chain of errors where GQLSTATUS 42NAV is the cause of GQLSTATUS xref:errors/gql-errors/42N62.adoc[42N62], which in turn is the cause of GQLSTATUS xref:errors/gql-errors/42001.adoc[42001]:
+
+.GQLSTATUS error chain
+[source, error]
+----
+42NAV: syntax error or access rule violation - path value needs at least three elements. PATH [x] is read as a list subscript. Use PATH [n, r, m] to build a path. (line 2, column 8 (offset: 33))
+"RETURN PATH[a]"
+       ^
+  42N62: syntax error or access rule violation - variable not defined. Variable `PATH` not defined.
+  42001: syntax error or access rule violation - invalid syntax
+----
+
+== Possible solutions
+
+Build the path with at least three elements:
+
+[source,cypher]
+----
+MATCH path = (a)-[r]->(b)
+RETURN PATH[a, r, b]
+----
+
+ifndef::backend-pdf[]
+[discrete.glossary]
+== Glossary
+
+include::partial$glossary.adoc[]
+endif::[]
