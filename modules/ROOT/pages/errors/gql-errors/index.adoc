@@ -1749,7 +1749,7 @@ Status description:: error: syntax error or access rule violation - duplicate an
 
 === xref:errors/gql-errors/42NAV.adoc[42NAV]
 
-Status description:: error: syntax error or access rule violation - path value needs at least three elements. PATH [x] is read as a list subscript. Use PATH [n, r, m] to build a path.
+Status description:: error: syntax error or access rule violation - path value needs at least three elements. PATH [x] is read as a subscript operator. Use PATH [n, r, m] to build a path.
 
 === xref:errors/gql-errors/42NFC.adoc[42NFC]
 

@@ -1,12 +1,12 @@
 = 42NAV
 
 == Status description
-error: syntax error or access rule violation - path value needs at least three elements. PATH [x] is read as a list subscript. Use PATH [n, r, m] to build a path.
+error: syntax error or access rule violation - path value needs at least three elements. PATH [x] is read as a subscript operator. Use PATH [n, r, m] to build a path.
 
 == Explanation
 
 A path value is built with the `PATH` constructor and at least three elements, for example `PATH [n, r, m]`.
-A one-element expression such as `PATH [x]` is read as a list subscript instead.
+A one-element expression such as `PATH [x]` is read as a subscript operator instead.
 If that subscript refers to an undefined variable named `path` (in any casing), the query raises this error.
 If a variable with that name is defined, the subscript is evaluated normally.
 
@@ -25,7 +25,7 @@ The query returns a chain of errors where GQLSTATUS 42NAV is the cause of GQLSTA
 .GQLSTATUS error chain
 [source, error]
 ----
-42NAV: syntax error or access rule violation - path value needs at least three elements. PATH [x] is read as a list subscript. Use PATH [n, r, m] to build a path. (line 2, column 8 (offset: 33))
+42NAV: syntax error or access rule violation - path value needs at least three elements. PATH [x] is read as a subscript operator. Use PATH [n, r, m] to build a path. (line 2, column 8 (offset: 33))
 "RETURN PATH[a]"
        ^
   42N62: syntax error or access rule violation - variable not defined. Variable `PATH` not defined.
