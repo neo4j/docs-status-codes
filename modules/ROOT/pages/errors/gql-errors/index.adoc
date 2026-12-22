@@ -778,6 +778,10 @@ Status description:: error: data exception - expired license token. The license 
 
 Status description:: error: data exception - no such license. A license with the ID { <<input>> } does not exist. Verify that the ID is correct.
 
+=== xref:errors/gql-errors/22NDG.adoc[22NDG]
+
+Status description:: error: data exception - ontology apply failed. The ontology failed to apply: { <<cause>> }.
+
 
 [[invalid-transaction-state]]
 == Invalid transaction state
