@@ -1,0 +1,124 @@
+= 22NDG
+
+== Status description
+error: data exception - ontology apply failed. The ontology failed to apply: { <<cause>> }.
+
+== Explanation
+This error occurs when `db.ontology.apply()` fails to apply the stored ontology to the current graph type, for example, because the database has no stored ontology, or because a relationship in the ontology references an endpoint node with a label that is not the node's identifying label.
+
+== Example scenario
+
+=== Apply an ontology with a mismatched endpoint label
+
+Store an ontology where the `WORKS_FOR` relationship references the `from` node `Person` with the label `Employee`, which is not the node's identifying label:
+
+[source,cypher]
+----
+CALL db.ontology.set('{
+    "schema": "https://neo4j.com/docs/ontology-graph-spec/2.0.0/schema.json",
+    "version": "1",
+    "id": "people",
+    "name": "People",
+    "nodes": {
+      "Person": {
+        "label": "Person",
+        "properties": {
+          "id": { "type": "STRING", "key": true }
+        }
+      },
+      "Company": {
+        "label": "Company",
+        "properties": {
+          "id": { "type": "STRING", "key": true }
+        }
+      }
+    },
+    "relationships": {
+      "WORKS_FOR": {
+        "type": "WORKS_FOR",
+        "from": { "node": "Person", "label": "Employee" },
+        "to":   { "node": "Company" }
+      }
+    }
+}');
+----
+
+Try applying the ontology:
+
+[source,cypher]
+----
+CALL db.ontology.apply();
+----
+
+The query returns a chain of errors where GQLSTATUS 22NDG is the cause of GQLSTATUS xref:errors/gql-errors/52N37.adoc[52N37]:
+
+.GQLSTATUS error chain
+[source, error]
+----
+22NDG: data exception - ontology apply failed. The ontology failed to apply: the relationship 'WORKS_FOR' references the 'from' node 'Person' with the label 'Employee', which is not the node's identifying label.
+  52N37: procedure exception - procedure execution error. Execution of the procedure db.ontology.apply() failed.
+----
+
+To fix this, reference the endpoint node by its identifying label, store the ontology again, and re-apply it:
+
+[source,cypher]
+----
+CALL db.ontology.set('{
+    "schema": "https://neo4j.com/docs/ontology-graph-spec/2.0.0/schema.json",
+    "version": "1",
+    "id": "people",
+    "name": "People",
+    "nodes": {
+      "Person": {
+        "label": "Person",
+        "properties": {
+          "id": { "type": "STRING", "key": true }
+        }
+      },
+      "Company": {
+        "label": "Company",
+        "properties": {
+          "id": { "type": "STRING", "key": true }
+        }
+      }
+    },
+    "relationships": {
+      "WORKS_FOR": {
+        "type": "WORKS_FOR",
+        "from": { "node": "Person" },
+        "to":   { "node": "Company" }
+      }
+    }
+}');
+CALL db.ontology.apply();
+----
+
+=== Apply an ontology that is not stored
+
+Try applying an ontology on a database that has no stored ontology:
+
+[source,cypher]
+----
+CALL db.ontology.apply();
+----
+
+The query returns a chain of errors where GQLSTATUS 22NDG is the cause of GQLSTATUS xref:errors/gql-errors/52N37.adoc[52N37]:
+
+.GQLSTATUS error chain
+[source, error]
+----
+22NDG: data exception - ontology apply failed. The ontology failed to apply: this database has no stored ontology.
+  52N37: procedure exception - procedure execution error. Execution of the procedure db.ontology.apply() failed.
+----
+
+== Possible solutions
+
+* Verify that the database has a stored ontology, and store one with `db.ontology.set()` if it does not.
+* If the ontology defines a relationship endpoint with a `label`, verify that the label is the identifying label of the referenced node. Fix the ontology, store it again with `db.ontology.set()`, and re-run `db.ontology.apply()`.
+
+ifndef::backend-pdf[]
+[discrete.glossary]
+== Glossary
+
+include::partial$glossary.adoc[]
+endif::[]
